@@ -1,0 +1,2 @@
++ cp -v target/wasm32-unknown-unknown/debug/osu_but_rust.wasm web/index.wasm
+cp: cannot stat 'target/wasm32-unknown-unknown/debug/osu_but_rust.wasm': No such file or directory
