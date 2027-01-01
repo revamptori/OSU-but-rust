@@ -114,8 +114,11 @@ async fn main() {
         sounds: None,
     };
 
+    let mut prev_time = get_time();
     loop {
-        let dt_ms = (delta_time() * 1000.0).min(50.0);
+        let now = get_time();
+        let dt_ms = ((now - prev_time) * 1000.0).min(50.0);
+        prev_time = now;
         let mouse = mouse_position();
         let clicked = is_mouse_button_pressed(MouseButton::Left);
         let w = screen_width();

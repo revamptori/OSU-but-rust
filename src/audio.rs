@@ -12,7 +12,9 @@
 
 use crate::beatmap::Beatmap;
 use crate::game::SoundEvent;
-use macroquad::audio::{load_sound_from_bytes, play_sound, set_sound_volume, stop_sound, Sound};
+use macroquad::audio::{
+    load_sound_from_bytes, play_sound, set_sound_volume, stop_sound, PlaySoundParams, Sound,
+};
 
 pub const SAMPLE_RATE: u32 = 22050;
 

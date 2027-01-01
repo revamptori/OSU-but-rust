@@ -61,8 +61,8 @@ impl Playfield {
 
     pub fn to_playfield(&self, x: f32, y: f32) -> (f64, f64) {
         (
-            (x - self.offset_x) / self.scale as f64,
-            (y - self.offset_y) / self.scale as f64,
+            ((x - self.offset_x) / self.scale) as f64,
+            ((y - self.offset_y) / self.scale) as f64,
         )
     }
 
