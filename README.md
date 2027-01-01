@@ -23,6 +23,17 @@ cargo run --release -- --map path/to/map.osu
 cargo run --release -- --map maps/sample.osu
 ```
 
+Prebuilt Linux binaries (`osu-but-rust-linux` for x86-64 and
+`osu-but-rust-linux-arm64` for ARM64/aarch64) are available as GitHub
+Actions artifacts. To cross-build ARM64 from an x86-64 host yourself:
+
+```sh
+sudo apt-get install gcc-aarch64-linux-gnu
+rustup target add aarch64-unknown-linux-gnu
+CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER=aarch64-linux-gnu-gcc \
+  cargo build --release --target aarch64-unknown-linux-gnu
+```
+
 Web build (wasm): see the `osu-but-rust-web` artifact in GitHub Actions,
 or build it yourself:
 
