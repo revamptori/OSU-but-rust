@@ -45,6 +45,24 @@ jobs:
           name: osu-but-rust-linux
           path: target/release/osu-but-rust
 
+  linux-arm64:
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo test --all
+      - run: cargo build --release
+      - name: Package arm64 binary
+        run: |
+          mkdir -p dist
+          cp target/release/osu-but-rust dist/osu-but-rust-linux-arm64
+          chmod +x dist/osu-but-rust-linux-arm64
+          file dist/osu-but-rust-linux-arm64 || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: osu-but-rust-linux-arm64
+          path: dist/osu-but-rust-linux-arm64
+
   wasm:
     runs-on: ubuntu-latest
     steps:
