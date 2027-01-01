@@ -460,7 +460,7 @@ mod tests {
     fn bezier_midpoint_is_on_curve() {
         // Quadratic bezier (0,0) -> (100,100) -> (200,0): midpoint at t=0.5
         // is 0.25*(0,0) + 0.5*(100,100) + 0.25*(200,0) = (100, 50).
-        let path = build_slider_path('B', (0.0, 0.0), &[(100.0, 100.0), (200.0, 0.0)], 150.0);
+        let path = build_slider_path('B', (0.0, 0.0), &[(100.0, 100.0), (200.0, 0.0)], 230.0);
         let mid = path.sample(path.total_length * 0.5);
         assert!((mid.0 - 100.0).abs() < 2.0, "mid x = {}", mid.0);
         assert!((mid.1 - 50.0).abs() < 2.0, "mid y = {}", mid.1);

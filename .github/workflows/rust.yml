@@ -55,11 +55,7 @@ jobs:
       - run: cargo build --target wasm32-unknown-unknown
       - name: Assemble web build
         run: |
-          mkdir -p web
           cp target/wasm32-unknown-unknown/debug/osu_but_rust.wasm web/index.wasm
-          curl -fLsS https://api.github.com/repos/not-fl3/macroquad/contents/js/mq_js_bundle.js \
-            | python3 -c 'import sys,json,base64; sys.stdout.buffer.write(base64.b64decode(json.load(sys.stdin)["content"]))' \
-            > web/mq_js_bundle.js
           cp index.html web/
           ls -lh web/
       - uses: actions/upload-artifact@v4
