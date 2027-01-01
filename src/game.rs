@@ -508,7 +508,7 @@ mod tests {
         p.update(1.0, &input_at(300.0, 200.0, true));
         assert!(p.active_slider.is_some());
         // Ball moves 140px in 1000ms; keep the cursor on it.
-        for t in [3200.0, 3400.0, 3600.0, 3800.0, 3990.0, 4010.0] {
+        for t in [3200.0_f64, 3400.0, 3600.0, 3800.0, 3990.0, 4010.0] {
             let x = (300.0 + (t - 3000.0) / 1000.0 * 140.0).min(440.0);
             step_to(&mut p, t, &input_at(x, 200.0, false));
         }

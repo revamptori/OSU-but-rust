@@ -55,9 +55,21 @@ jobs:
       - run: cargo build --target wasm32-unknown-unknown
       - name: Assemble web build
         run: |
-          cp target/wasm32-unknown-unknown/debug/osu_but_rust.wasm web/index.wasm
-          cp index.html web/
-          ls -lh web/
+          set -o pipefail
+          {
+            set -x
+            cp -v target/wasm32-unknown-unknown/debug/osu_but_rust.wasm web/index.wasm
+            cp -v index.html web/
+            ls -lh web/
+          } 2>&1 | tee wasm-output.txt
+      - name: Commit wasm output on failure
+        if: failure()
+        run: |
+          git config user.email "ci@github.com"
+          git config user.name "CI"
+          git add -f wasm-output.txt || true
+          git commit -m "ci: wasm output [skip ci]" || true
+          git push origin HEAD:${{ github.ref_name }} || true
       - uses: actions/upload-artifact@v4
         with:
           name: osu-but-rust-web
