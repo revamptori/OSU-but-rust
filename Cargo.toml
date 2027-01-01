@@ -1,0 +1,17 @@
+[package]
+name = "osu-but-rust"
+version = "0.1.0"
+edition = "2021"
+description = "osu! standard ruleset, ported from ppy/osu (C#) to Rust"
+license = "MIT"
+readme = "README.md"
+
+# The whole game is rendered with macroquad (winit + miniquad under the hood).
+# All game *logic* (beatmap parsing, hit objects, scoring, health, mods)
+# lives in pure-Rust modules with no macroquad dependency, so `cargo test`
+# runs headless and the ruleset can be reused without a window.
+[dependencies]
+macroquad = "0.4"
+
+[profile.release]
+opt-level = 3

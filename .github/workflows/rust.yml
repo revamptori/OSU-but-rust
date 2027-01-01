@@ -1,0 +1,39 @@
+name: Rust
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo test --all
+      - run: cargo build --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: osu-but-rust-linux
+          path: target/release/osu-but-rust
+
+  wasm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - run: cargo build --target wasm32-unknown-unknown
+      - name: Assemble web build
+        run: |
+          mkdir -p web
+          cp target/wasm32-unknown-unknown/debug/osu_but_rust.wasm web/index.wasm
+          curl -fL -o web/mq_js_bundle.js https://raw.githubusercontent.com/not-fl3/miniquad/master/js/mq_js_bundle.js
+          cp index.html web/
+          ls -lh web/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: osu-but-rust-web
+          path: web

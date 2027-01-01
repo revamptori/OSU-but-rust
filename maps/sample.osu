@@ -1,0 +1,42 @@
+osu file format, v14
+
+[General]
+AudioFilename: song.mp3
+AudioLeadIn: 0
+Mode: 0
+
+[Metadata]
+Title: Sample Map
+Artist: rust!
+Creator: rust!
+Version: Normal
+Source: OSU-but-rust
+
+[Difficulty]
+HPDrainRate: 5
+CircleSize: 4
+OverallDifficulty: 5
+ApproachRate: 5
+SliderMultiplier: 1.4
+SliderVelocity: 1
+SliderTickRate: 1
+
+[TimingPoints]
+0,500,4,2,0,100,1,0
+
+[HitObjects]
+256,192,1000,1,0
+150,120,1500,1,0
+360,120,2000,1,0
+150,280,2500,1,0
+360,280,3000,1,0
+256,192,3500,2,0,L|256:100,1,180
+120,192,4500,2,0,B|200:120|200:260,1,160
+256,192,5500,1,0
+150,120,6000,1,0
+360,120,6500,1,0
+256,192,7000,8,0,9000
+256,192,9500,1,0
+150,280,10000,2,0,S|220:340|120:280,1,150
+360,280,11000,1,0
+256,192,11500,1,0

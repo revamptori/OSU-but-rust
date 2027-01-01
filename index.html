@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>osu! but rust</title>
+    <style>
+        html, body { margin: 0; padding: 0; height: 100%; background: #1a0a14; overflow: hidden; }
+        canvas { display: block; }
+    </style>
+</head>
+<body>
+    <script src="mq_js_bundle.js"></script>
+    <script>
+        load("index.wasm").then(instance => instance.exports.main());
+    </script>
+</body>
+</html>
