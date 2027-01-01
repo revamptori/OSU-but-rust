@@ -5,15 +5,41 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
-      - run: cargo test --all
-      - run: cargo build --release
+      - name: cargo test + build (captured)
+        run: |
+          set +e
+          {
+            echo "===== cargo test ====="
+            cargo test --all 2>&1
+            echo "test exit: $?"
+            echo "===== cargo build --release ====="
+            cargo build --release 2>&1
+            echo "build exit: $?"
+            echo "===== cargo build wasm ====="
+            rustup target add wasm32-unknown-unknown
+            cargo build --target wasm32-unknown-unknown 2>&1
+            echo "wasm exit: $?"
+          } | tee ci-output.txt
+          grep -q "test exit: 0" ci-output.txt && grep -q "build exit: 0" ci-output.txt && grep -q "wasm exit: 0" ci-output.txt
+      - name: Commit CI output on failure
+        if: failure()
+        run: |
+          git config user.email "ci@github.com"
+          git config user.name "CI"
+          git add ci-output.txt || true
+          git commit -m "ci: compiler output [skip ci]" || true
+          git push origin HEAD:${{ github.ref_name }} || true
       - uses: actions/upload-artifact@v4
+        if: success()
         with:
           name: osu-but-rust-linux
           path: target/release/osu-but-rust

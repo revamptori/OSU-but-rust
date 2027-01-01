@@ -164,16 +164,20 @@ impl Player {
             Some(i) => i,
             None => return,
         };
-        let obj = &self.objects[idx];
+        // Copy what we need out first so the borrow ends before judgement.
+        let (kind, obj_time, obj_pos, radius) = {
+            let obj = &self.objects[idx];
+            (obj.kind, obj.time, (obj.x, obj.y), obj.radius)
+        };
         // Only circles and slider heads can be pressed. Spinners are held.
-        if obj.kind == PlayKind::Spinner {
+        if kind == PlayKind::Spinner {
             return;
         }
-        let dt = self.time - obj.time;
+        let dt = self.time - obj_time;
         if dt < -self.windows.hit50 {
             return; // too early: the press does nothing, like the original
         }
-        if dist(input.mouse, (obj.x, obj.y)) > obj.radius {
+        if dist(input.mouse, obj_pos) > radius {
             return; // cursor outside the circle: no judgement
         }
         let result = if dt.abs() <= self.windows.hit300 {
@@ -184,7 +188,7 @@ impl Player {
             HitResult::Hit50
         };
         self.apply_judgement(idx, result);
-        if obj.kind == PlayKind::Slider {
+        if kind == PlayKind::Slider {
             self.start_slider(idx);
         }
     }

@@ -180,12 +180,16 @@ fn draw_slider(obj: &PlayObject, time: f64, pf: &Playfield, hidden: bool) {
     let (tx, ty) = pf.to_screen(tail.0, tail.1);
     draw_circle_lines(tx, ty, r, 2.5 * pf.scale, with_alpha(WHITE_SOFT, alpha));
 
-    // Reverse arrows at each repeat point.
+    // Reverse arrows at each repeat point (small triangles).
     for pass in 1..obj.slides {
         let d = pass as f64 * path.total_length;
         let (px, py) = path.sample(d);
         let (sx, sy) = pf.to_screen(px, py);
-        draw_poly(sx, sy, 3, r * 0.55, 0.0, with_alpha(WHITE_SOFT, alpha));
+        let rr = r * 0.55;
+        let col = with_alpha(WHITE_SOFT, alpha);
+        draw_line(sx, sy - rr, sx + rr, sy + rr, 2.0 * pf.scale, col);
+        draw_line(sx + rr, sy + rr, sx - rr, sy + rr, 2.0 * pf.scale, col);
+        draw_line(sx - rr, sy + rr, sx, sy - rr, 2.0 * pf.scale, col);
     }
 }
 

@@ -286,12 +286,12 @@ async fn main() {
                 if let Some(player) = &app.player {
                     let rank = player.rank();
                     let rank_color = match rank {
-                        ruleset::Rank::XH | ruleset::Rank::X => Color::new(1.0, 0.84, 0.0, 1.0),
-                        ruleset::Rank::SH | ruleset::Rank::S => Color::new(1.0, 0.75, 0.8, 1.0),
-                        ruleset::Rank::A => Color::new(0.4, 1.0, 0.4, 1.0),
-                        ruleset::Rank::B => Color::new(0.4, 0.7, 1.0, 1.0),
-                        ruleset::Rank::C => Color::new(1.0, 0.6, 0.3, 1.0),
-                        ruleset::Rank::D | ruleset::Rank::F => Color::new(0.8, 0.3, 0.3, 1.0),
+                        ruleset::Rank::XH | ruleset::Rank::X => Color { r: 1.0, g: 0.84, b: 0.0, a: 1.0 },
+                        ruleset::Rank::SH | ruleset::Rank::S => Color { r: 1.0, g: 0.75, b: 0.8, a: 1.0 },
+                        ruleset::Rank::A => Color { r: 0.4, g: 1.0, b: 0.4, a: 1.0 },
+                        ruleset::Rank::B => Color { r: 0.4, g: 0.7, b: 1.0, a: 1.0 },
+                        ruleset::Rank::C => Color { r: 1.0, g: 0.6, b: 0.3, a: 1.0 },
+                        ruleset::Rank::D | ruleset::Rank::F => Color { r: 0.8, g: 0.3, b: 0.3, a: 1.0 },
                     };
                     draw_text_centered(
                         if failed { "FAILED" } else { "results" },
