@@ -29,8 +29,9 @@ or build it yourself:
 ```sh
 rustup target add wasm32-unknown-unknown
 cargo build --target wasm32-unknown-unknown
-# serve target/wasm32-unknown-unknown/debug/osu_but_rust.wasm as index.wasm
-# together with index.html and miniquad's mq_js_bundle.js
+cp target/wasm32-unknown-unknown/debug/osu-but-rust.wasm web/index.wasm
+cp index.html web/
+# serve web/ over HTTP (e.g. python3 -m http.server -d web)
 ```
 
 ## Controls
