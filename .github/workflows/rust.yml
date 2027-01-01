@@ -35,7 +35,7 @@ jobs:
         run: |
           git config user.email "ci@github.com"
           git config user.name "CI"
-          git add ci-output.txt || true
+          git add -f ci-output.txt || true
           git commit -m "ci: compiler output [skip ci]" || true
           git push origin HEAD:${{ github.ref_name }} || true
       - uses: actions/upload-artifact@v4
