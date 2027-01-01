@@ -1,0 +1,6 @@
+/target
+/web/*
+!/web/mq_js_bundle.js
+*.wasm
+/ci-output.txt
+/wasm-output.txt
