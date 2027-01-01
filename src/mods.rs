@@ -130,7 +130,7 @@ mod tests {
             hard_rock: true,
             ..Default::default()
         };
-        let (cs, ar, od, hp) = mods.apply_difficulty(4.0, 5.0, 5.0, 5.0);
+        let (cs, ar, _, _) = mods.apply_difficulty(4.0, 5.0, 5.0, 5.0);
         assert!((cs - 5.6).abs() < 1e-9);
         assert!((ar - 7.0).abs() < 1e-9);
         let (cs, _, _, _) = mods.apply_difficulty(9.0, 5.0, 5.0, 5.0);

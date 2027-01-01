@@ -201,19 +201,28 @@ impl SoundBank {
     }
 
     pub fn play(&self, event: SoundEvent) {
-        let params = PlaySoundParams::default();
+        let params = || PlaySoundParams {
+            looped: false,
+            volume: 1.0,
+        };
         match event {
-            SoundEvent::Hit300 => play_sound(&self.hit300, params),
-            SoundEvent::Hit100 => play_sound(&self.hit100, params),
-            SoundEvent::Hit50 => play_sound(&self.hit50, params),
-            SoundEvent::Miss | SoundEvent::SliderBreak => play_sound(&self.miss, params),
-            SoundEvent::SliderTick | SoundEvent::SliderRepeat => play_sound(&self.tick, params),
-            SoundEvent::SpinnerTick => play_sound(&self.spinner_tick, params),
+            SoundEvent::Hit300 => play_sound(&self.hit300, params()),
+            SoundEvent::Hit100 => play_sound(&self.hit100, params()),
+            SoundEvent::Hit50 => play_sound(&self.hit50, params()),
+            SoundEvent::Miss | SoundEvent::SliderBreak => play_sound(&self.miss, params()),
+            SoundEvent::SliderTick | SoundEvent::SliderRepeat => play_sound(&self.tick, params()),
+            SoundEvent::SpinnerTick => play_sound(&self.spinner_tick, params()),
         }
     }
 
     pub fn play_music(&self) {
-        play_sound(&self.music, PlaySoundParams::default());
+        play_sound(
+            &self.music,
+            PlaySoundParams {
+                looped: true,
+                volume: 1.0,
+            },
+        );
     }
 
     pub fn stop_music(&self) {

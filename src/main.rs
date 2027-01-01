@@ -79,6 +79,7 @@ fn window_conf() -> Conf {
 
 #[macroquad::main(window_conf)]
 async fn main() {
+    #[allow(unused_mut)]
     let mut maps = maps::builtin_maps();
 
     // Native builds can load a real .osu beatmap from disk:
