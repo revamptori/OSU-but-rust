@@ -14,18 +14,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
       - name: cargo test + build (captured)
         run: |
           set +e
           {
             echo "===== cargo test ====="
-            cargo test --all 2>&1
+            timeout -s KILL 180 cargo test --all -- --test-threads=1 2>&1
             echo "test exit: $?"
             echo "===== cargo build --release ====="
-            cargo build --release 2>&1
+            timeout -s KILL 180 cargo build --release 2>&1
             echo "build exit: $?"
             echo "===== cargo build wasm ====="
-            rustup target add wasm32-unknown-unknown
             cargo build --target wasm32-unknown-unknown 2>&1
             echo "wasm exit: $?"
           } | tee ci-output.txt
@@ -56,7 +57,9 @@ jobs:
         run: |
           mkdir -p web
           cp target/wasm32-unknown-unknown/debug/osu_but_rust.wasm web/index.wasm
-          curl -fL -o web/mq_js_bundle.js https://raw.githubusercontent.com/not-fl3/miniquad/master/js/mq_js_bundle.js
+          curl -fLsS https://api.github.com/repos/not-fl3/macroquad/contents/js/mq_js_bundle.js \
+            | python3 -c 'import sys,json,base64; sys.stdout.buffer.write(base64.b64decode(json.load(sys.stdin)["content"]))' \
+            > web/mq_js_bundle.js
           cp index.html web/
           ls -lh web/
       - uses: actions/upload-artifact@v4

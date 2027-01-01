@@ -454,7 +454,7 @@ mod tests {
     }
 
     fn step_to(player: &mut Player, target: f64, input: &InputState) {
-        while player.time < target {
+        while player.time < target && player.state == GameState::Playing {
             let dt = (target - player.time).min(16.0);
             player.update(dt, input);
         }
