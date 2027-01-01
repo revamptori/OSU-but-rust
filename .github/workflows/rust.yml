@@ -58,7 +58,10 @@ jobs:
           set -o pipefail
           {
             set -x
-            cp -v target/wasm32-unknown-unknown/debug/osu_but_rust.wasm web/index.wasm
+            find target/wasm32-unknown-unknown -maxdepth 3 -ls
+            WASM=$(find target/wasm32-unknown-unknown -type f -name '*.wasm' | head -n 1)
+            test -n "$WASM"
+            cp -v "$WASM" web/index.wasm
             cp -v index.html web/
             ls -lh web/
           } 2>&1 | tee wasm-output.txt
